@@ -24,6 +24,10 @@ final class SnipModel: ObservableObject {
 
     func capture() {
         guard !busy else { return }
+        if !CGPreflightScreenCaptureAccess() {
+            CGRequestScreenCaptureAccess()
+            return
+        }
         busy = true
         let path = "/tmp/snipsnap.png"
         try? FileManager.default.removeItem(atPath: path)

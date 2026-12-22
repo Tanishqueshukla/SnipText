@@ -35,7 +35,7 @@ Needs the Swift compiler (`swiftc`), which ships with Xcode or the Command Line 
 ## Notes
 
 - OCR quality depends on the text size and contrast.
-- The first run may ask for Screen Recording permission. Open System Settings, Privacy and Security, Screen Recording, and turn it on for SnipText.
+- The first run may ask for Screen Recording permission. Open System Settings, Privacy and Security, Screen Recording, and turn it on for SnipText. If you rebuild the app from source without a stable signing certificate, macOS can ask again.
 
 ## License
 

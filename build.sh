@@ -15,6 +15,8 @@ swiftc -O -swift-version 5 main.swift Models.swift Views.swift \
   -framework AppKit -framework Vision -framework Carbon
 
 cp Info.plist "$APP/Contents/Info.plist"
-codesign --force --sign - "$APP" >/dev/null 2>&1 || true
+if ! codesign --force --deep --sign "Local Code Signing" "$APP" >/dev/null 2>&1; then
+  codesign --force --sign - "$APP" >/dev/null 2>&1 || true
+fi
 
 echo "Built $APP"
